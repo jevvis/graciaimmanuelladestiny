@@ -25,7 +25,16 @@ dengan keterangan profesi "Finance, Administration & Human Resource".
 - Foto kartu izin masuk wilayah kerja PGE, tangkapan layar penjelasan proyek, dan video tidak dipasang.
 - Diburamkan: wajah dua anak; kode verifikasi MOS; nomor mahasiswa dan QR pada sertifikat SAP; nomor CAP;
   tempat/tanggal lahir, nomor peserta, dan nomor sertifikat Brevet; nama dosen pada sampul makalah; layar TV di foto kantor.
-- Kota domisili tidak ada di CV sehingga kartu lokasi dihapus.
+- Kota domisili tidak ada di CV; diisi Tomohon dari jawaban klien (lihat bawah).
+
+## Jawaban klien (30 Nov 2026), sudah diterapkan
+- Penulisan nama dan tahun toko keluarga sudah benar.
+- Magang PGE sampai 31 Juli 2026 (CV salah ketik).
+- Sertifikat lain masih di kampus: kartu HR050 dan Odoo tetap tanpa gambar.
+- Orang pada foto Allianz diburamkan (wajah, layar ponsel, dan layar proyektor yang memuat surat); foto kampus dan PGE
+  tidak perlu. Tidak semua foto harus dipasang.
+- Lokasi: Tomohon.
+- Sertifikat relawan Good Path dipasang (kartu sertifikat 8 dan 9, serta satu halaman PDF; PDF menjadi 12 halaman).
 
 ## Teks buatan pembuat situs
 Judul Tentang, kutipan, karakter kerja, bidang fokus, subjudul, tag, deskripsi sertifikat, deskripsi kemampuan,

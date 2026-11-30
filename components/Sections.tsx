@@ -1139,7 +1139,7 @@ export function AwardsSection() {
   const { t } = useLanguage()
   const [activeAwardIndex, setActiveAwardIndex] = useState(1)
 
-  const certificationsList = [1, 2, 3, 4, 5, 6, 7].map((id) => ({
+  const certificationsList = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((id) => ({
     id,
     image: ([1, 5].includes(id) ? undefined : `/galeri/cert-${id}.jpg`) as string | undefined,
     file: undefined as string | undefined,

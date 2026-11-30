@@ -6,7 +6,7 @@ import cfg from '@/lib/print.json'
 
 /**
  * Versi PDF (halaman /cetak). Berkas PDF dibuat dari halaman ini dengan `npm run pdf`,
- * lalu diunduh lewat tombol "PDF" di header. 11 halaman A4 lanskap.
+ * lalu diunduh lewat tombol "PDF" di header. 12 halaman A4 lanskap.
  */
 const INK = '#0a0a0a'
 const PAPER = '#f0f0f0'
@@ -18,7 +18,7 @@ const G = '#2563eb'
 const MUTED = '#5c5c5c'
 const OSW = 'var(--font-oswald), Impact, sans-serif'
 const GREEN_BG = `linear-gradient(160deg, ${EMD} 0%, ${EMX} 100%)`
-const TOTAL = 11
+const TOTAL = 12
 const PH = '209.6mm'
 
 const list = (n: number, from = 1) => Array.from({ length: n }, (_, k) => k + from)
@@ -314,8 +314,26 @@ export default function PrintDocument() {
         </div>
       </Page>
 
-      {/* 9. Sertifikat */}
-      <Page n={9} tone="paper">
+      {/* 9. Sertifikat relawan */}
+      <Page n={9} tone="dark">
+        <div style={{ position: 'relative' }}>
+          <Head tone="dark" label={t('org.label')} title="Good Path North Sulawesi" />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14mm', marginTop: '8mm' }}>
+            {[8, 9].map((i) => (
+              <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+                <div style={{ background: '#fff', padding: '1.6mm', borderRadius: '2mm' }}>
+                  <Photo src={`/galeri/cert-${i}.jpg`} w="91mm" h="129mm" fit="contain" />
+                </div>
+                <h3 style={{ fontFamily: OSW, fontSize: '13.5pt', fontWeight: 700, lineHeight: 1.16, textTransform: 'uppercase', marginTop: 9 }}>{t(`award.${i}.title`)}</h3>
+                <p style={{ fontSize: '9pt', lineHeight: 1.45, color: '#cfcfcf', marginTop: 4, maxWidth: '118mm' }}>{t(`award.${i}.desc`)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Page>
+
+      {/* 10. Sertifikat */}
+      <Page n={10} tone="paper">
         <div style={{ position: 'relative' }}>
           <Head tone="paper" label={t('awards.label')} title={t('awards.title')} sub={t('awards.sub')} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '7mm', marginTop: '7mm' }}>
@@ -355,8 +373,8 @@ export default function PrintDocument() {
         </div>
       </Page>
 
-      {/* 10. Keahlian */}
-      <Page n={10} tone="paper">
+      {/* 11. Keahlian */}
+      <Page n={11} tone="paper">
         <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: '122mm 1fr', gap: '12mm', height: '100%' }}>
           <div style={{ background: INK, color: '#fff', borderRadius: '6mm', padding: '9mm' }}>
             <Label c={EMB}>{t('skills.label')}</Label>
@@ -397,8 +415,8 @@ export default function PrintDocument() {
         </div>
       </Page>
 
-      {/* 11. Kontak */}
-      <Page n={11} tone="dark">
+      {/* 12. Kontak */}
+      <Page n={12} tone="dark">
         <div style={{ position: 'absolute', right: '-10mm', bottom: '-34mm', width: '150mm', height: '150mm', borderRadius: '50%', background: 'radial-gradient(circle, rgba(59, 130, 246,.6) 0%, rgba(59, 130, 246,.16) 50%, rgba(59, 130, 246,0) 70%)' }} />
         <div style={{ position: 'relative', height: '100%' }}>
           <Label c={EMB}>{t('contact.label')}</Label>
@@ -410,6 +428,7 @@ export default function PrintDocument() {
               ['EMAIL', cfg.email, `mailto:${cfg.email}`],
               ['WHATSAPP', cfg.telepon, `https://wa.me/${cfg.wa}`],
               ['LINKEDIN', cfg.linkedin, `https://www.${cfg.linkedin}`],
+              [t('contact.location'), t('contact.city'), ''],
             ].map(([k, v, href], idx) => (
               <a key={k} href={href || undefined} style={{ display: 'grid', gridTemplateColumns: '28mm 1fr', alignItems: 'center', border: `1px solid ${EM}`, borderRadius: 99, padding: '2.7mm 6mm', background: idx === 0 ? EM : 'rgba(255,255,255,.04)', color: idx === 0 ? INK : '#fff', textDecoration: 'none' }}>
                 <span style={{ fontSize: 7, letterSpacing: '0.2em', fontWeight: 800, color: idx === 0 ? INK : EMB }}>{k}</span>
